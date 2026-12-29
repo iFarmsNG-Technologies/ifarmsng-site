@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Terms of Use | iFarmsNG" };
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Use">
+    <LegalPage title="Terms of Use" draft>
       <h2>Use of this website</h2>
       <p>This website is provided by iFARMSNG Agro Business Technology Ltd to share information about our business and to receive inquiries. By using it you agree to use it lawfully and not to attempt to disrupt it, gain unauthorised access, or submit unlawful, misleading or automated content.</p>
       <h2>Information only</h2>
