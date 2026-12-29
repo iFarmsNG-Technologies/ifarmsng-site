@@ -108,7 +108,6 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .section-heading-row > p { max-width: 290px; margin: 0 0 8px; color: var(--muted); font-size: 16px; line-height: 1.9; }
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .service-card { position: relative; min-height: 270px; padding: 30px 30px 64px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background 0.3s, transform 0.3s; }
-.service-card:hover { z-index: 1; background: var(--cream); transform: translateY(-4px); }
 .service-icon { margin-bottom: 26px; color: var(--green); font-size: 29px; line-height: 1; }
 .service-card h3 { margin-top: 16px; font-size: 19px; }
 .service-card p { max-width: 340px; }
@@ -148,18 +147,21 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .impact-icon { margin: 0 0 13px; color: var(--green); font-size: 27px; }
 .impact-grid h3 { font-size: 18px; }
 .impact-grid p { font-size: 15px; }
-/* Mouse-over effects for the items that are not links. */
+/* Mouse-over effects for the service cards, pillars, steps, checklist and impact items. */
 .pillar, .impact-grid article { position: relative; }
-.pillar::before, .impact-grid article::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
-.line-icon, .impact-icon { width: fit-content; transform-origin: left bottom; transition: transform 0.3s, color 0.3s; }
-.pillar h3, .impact-grid h3, .process h3, .process p { transition: color 0.3s; }
+.service-card::before, .pillar::before, .impact-grid article::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+.service-icon, .line-icon, .impact-icon { width: fit-content; transform-origin: left bottom; transition: transform 0.3s, color 0.3s; }
+.service-card > a { transition: transform 0.3s; }
+.service-card h3, .pillar h3, .impact-grid h3, .process h3, .process p { transition: color 0.3s; }
 .process article > span { transition: background 0.3s, color 0.3s, transform 0.3s; }
 .check-list li { transition: transform 0.3s, color 0.3s; }
 .check-list li::before { flex-shrink: 0; transition: background 0.3s, color 0.3s; }
 @media (hover: hover) {
-  .pillar:hover::before, .impact-grid article:hover::before { transform: scaleX(1); }
-  .pillar:hover .line-icon, .impact-grid article:hover .impact-icon { color: var(--fresh); transform: translateY(-4px) scale(1.2); }
-  .pillar:hover h3, .impact-grid article:hover h3 { color: var(--green); }
+  .service-card:hover { z-index: 1; background: var(--cream); transform: translateY(-4px); }
+  .service-card:hover > a { transform: translate(5px, -5px) scale(1.25); }
+  .service-card:hover::before, .pillar:hover::before, .impact-grid article:hover::before { transform: scaleX(1); }
+  .service-card:hover .service-icon, .pillar:hover .line-icon, .impact-grid article:hover .impact-icon { color: var(--fresh); transform: translateY(-4px) scale(1.2); }
+  .service-card:hover h3, .pillar:hover h3, .impact-grid article:hover h3 { color: var(--green); }
   .process article:hover > span { background: var(--gold); color: var(--forest); transform: scale(1.12); }
   .process article:hover h3 { color: var(--gold); }
   .process article:hover p { color: rgba(255, 255, 255, 0.85); }
