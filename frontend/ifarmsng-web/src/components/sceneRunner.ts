@@ -10,6 +10,8 @@ export type SceneCallbacks = {
 type Options = SceneCallbacks & {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  /** The scene runs while any of these is on screen. Defaults to the stage. */
+  watch?: Element[];
   /** Let the page show through where nothing is drawn. */
   transparent?: boolean;
   onResize: (width: number, height: number) => void;
@@ -32,7 +34,7 @@ export const isSmallScreen = () => Math.min(window.innerWidth, window.innerHeigh
  */
 export function runScene(
   stage: HTMLElement,
-  { scene, camera, transparent = false, onResize, onFrame, onPointer, onReady, onGiveUp }: Options,
+  { scene, camera, watch = [stage], transparent = false, onResize, onFrame, onPointer, onReady, onGiveUp }: Options,
 ) {
   // The colours are mixed by hand in the shaders, so Three.js must not convert them.
   THREE.ColorManagement.enabled = false;
@@ -104,8 +106,13 @@ export function runScene(
 
   const resizeObserver = new ResizeObserver(resize);
   // Off screen, the loop stops completely.
+  const onScreen = new Set<Element>();
   const visibilityObserver = new IntersectionObserver((entries) => {
-    const nowVisible = entries[entries.length - 1].isIntersecting;
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) onScreen.add(target);
+      else onScreen.delete(target);
+    }
+    const nowVisible = onScreen.size > 0;
     if (nowVisible === visible) return;
     visible = nowVisible;
     needsDraw = true;
@@ -139,7 +146,7 @@ export function runScene(
 
   resize();
   resizeObserver.observe(stage);
-  visibilityObserver.observe(stage);
+  for (const element of watch) visibilityObserver.observe(element);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   renderer.domElement.addEventListener("webglcontextlost", giveUp);

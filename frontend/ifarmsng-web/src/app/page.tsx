@@ -14,19 +14,19 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="main">
-        <Hero />
-        <GrainDrift>
+      <GrainDrift>
+        <main id="main">
+          <Hero />
           <Intro />
           <Services />
           <Approach />
           <Why />
           <Impact />
-        </GrainDrift>
-        <Partnership />
-        <Contact />
-      </main>
-      <Footer />
+          <Partnership />
+          <Contact />
+        </main>
+        <Footer />
+      </GrainDrift>
     </>
   );
 }

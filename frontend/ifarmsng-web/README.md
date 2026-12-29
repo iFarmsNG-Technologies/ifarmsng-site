@@ -44,7 +44,7 @@ that cannot run a scene smoothly, get the page without it. `sceneRunner.ts` and 
 
 - **Rice field** (top of the page): text in `Hero.tsx`, drawing in `riceFieldScene.ts`. The still picture
   `public/images/rice-field.jpg` shows while it loads or where 3D is not available.
-- **Grains** ("Who we are" to "Our impact"): `GrainDrift.tsx` and `grainDriftScene.ts`. The grains take a new
+- **Grains** ("Who we are" to the footer): `GrainDrift.tsx` and `grainDriftScene.ts`. The grains take a new
   arrangement for each section, in order, so adding a section there needs an arrangement too.
 
 ## Before launch
