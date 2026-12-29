@@ -6,6 +6,13 @@ export const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
+/** One rice field through the year, told as the visitor scrolls the 3D scene. */
+export const season = [
+  { tag: "PLANTING", title: "It starts in shallow water", text: "Young rice stands in rows, with water between them. The water keeps the roots fed and holds back weeds while the plants are small." },
+  { tag: "GROWING", title: "Then the rows close over", text: "Each seedling sends up new shoots until the leaves meet and shade the ground. This is when the field needs the closest watching." },
+  { tag: "HARVEST", title: "Gold means it is ready", text: "The grain fills, the heads bend and the water is drained away. Then the rice is cut, threshed, dried and bagged." },
+];
+
 export const pillars = [
   { icon: "⌁", title: "Agricultural production", text: "Building productive farming operations rooted in practical knowledge and responsible resource use." },
   { icon: "⌘", title: "Technology-enabled operations", text: "Applying useful technology and coordinated systems to make agricultural activity more efficient." },

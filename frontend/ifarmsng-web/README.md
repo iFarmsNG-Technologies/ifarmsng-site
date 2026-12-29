@@ -38,10 +38,15 @@ Content that was repeated markup (service cards, pillars, process steps, impact 
 - Desktop nav is forced open (a closed `<details>` hides its content in current browsers).
 - Footer year is computed at build time.
 
+## The 3D rice field
+`Hero.tsx` holds the text, `RiceField.tsx` decides whether to show 3D, and `riceFieldScene.ts` draws the
+field with Three.js, downloaded only when needed. The still picture `public/images/rice-field.jpg` shows
+while 3D loads, and stays for visitors on data saver or 2G and on devices that cannot run it smoothly.
+
 ## Before launch
-- The hero and "Why" photos are hot-linked from Unsplash. Download licensed copies into `public/images/`
-  and update the two URLs (`globals.css` `.hero-image`, `components/Why.tsx`); this is faster and
-  lets you keep a strict `img-src 'self'`.
+- The "Why" photo is hot-linked from Unsplash. Download a licensed copy into `public/images/` and update
+  the URL in `components/Why.tsx`; this is faster and lets you keep a strict `img-src 'self'`.
+- Check the rice-season wording in `content.ts` (`season`) against how your farm actually works.
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://yourdomain.com`) at build time for correct social metadata.
   Add an `og:image` once you have a share image.
 - Privacy and Terms are drafts: have them reviewed by a lawyer.
