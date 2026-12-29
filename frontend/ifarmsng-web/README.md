@@ -53,7 +53,6 @@ that cannot run a scene smoothly, get the page without it. `sceneRunner.ts` and 
 - Check the rice-season wording in `content.ts` (`season`) against how your farm actually works.
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://yourdomain.com`) at build time for correct social metadata.
   Add an `og:image` once you have a share image.
-- The Terms are a draft: have them reviewed, then remove `draft` in `src/app/terms/page.tsx`.
 - Fonts load from Google Fonts. To self-host them, use `next/font/google` (downloads at build time).
 
 See `RUST-INTEGRATION.md` for the backend changes.

@@ -344,4 +344,3 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .legal p { color: var(--muted); font-size: 17px; line-height: 1.9; }
 .legal a { color: var(--green); text-decoration: underline; }
 .legal a.button { color: white; text-decoration: none; margin-top: 18px; }
-.legal-note { padding: 14px 16px; background: rgba(212, 168, 67, 0.16); color: var(--forest) !important; font-size: 15px !important; }
