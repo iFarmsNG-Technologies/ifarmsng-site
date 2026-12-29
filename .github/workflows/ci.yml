@@ -17,6 +17,19 @@ jobs:
     name: Rust Backend CI
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -48,7 +61,9 @@ jobs:
         run: cargo clippy --manifest-path backend/Cargo.toml --all-targets -- -D warnings
 
       - name: Run tests
-        run: cargo test --manifest-path backend/Cargo.toml
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+        run: cargo test --manifest-path backend/Cargo.toml -- --include-ignored
 
       - name: Build release
         run: cargo build --manifest-path backend/Cargo.toml --release

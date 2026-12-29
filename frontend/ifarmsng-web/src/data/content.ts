@@ -46,8 +46,8 @@ export const impact = [
 
 /**
  * Inquiry options. `value` is what the Rust API stores; `label` is what the
- * visitor sees. Agro-Processing has no dedicated category on the backend, so
- * it maps to "other" (add a variant in the Rust enum + migration to change this).
+ * visitor sees. Every value must also be in INQUIRY_TYPES in
+ * backend/src/inquiry.rs, or the API rejects it.
  */
 export const inquiryOptions = [
   { value: "general", label: "General Inquiry" },
@@ -55,8 +55,8 @@ export const inquiryOptions = [
   { value: "strategic_partnership", label: "Agricultural Partnership" },
   { value: "investment", label: "Investment Inquiry" },
   { value: "farming_services", label: "Farm Management Services" },
-  { value: "other", label: "Agro-Processing" },
-  { value: "farming_services", label: "Farmer Support" },
+  { value: "agro_processing", label: "Agro-Processing" },
+  { value: "farmer_support", label: "Farmer Support" },
   { value: "other", label: "Other" },
 ];
 

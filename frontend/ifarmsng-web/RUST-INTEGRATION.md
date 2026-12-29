@@ -1,95 +1,28 @@
 # Connecting this site to the Rust backend
 
-> These Rust changes were written against the iFarmsNG Axum 0.8 project but **not compiled or run
-> here** (no Rust toolchain in this session). Apply them, then run `cargo check` and `cargo test`.
-> The existing `POST /api/contact` (HTML/HTMX) route and its tests are untouched.
+> Section 1 describes what is implemented in `backend/`. Sections 2 to 4 are earlier suggestions, written
+> for a different version of the backend, and mostly not applied yet.
 
-## 1. Add a JSON endpoint: `POST /api/inquiries`
+## 1. The inquiry endpoint: `POST /api/inquiries`
 
-`src/models/inquiry.rs`, inside `impl FieldErrors`:
-```rust
-pub fn to_map(&self) -> std::collections::BTreeMap<String, String> {
-    self.0.iter().map(|(k, v)| ((*k).to_string(), v.clone())).collect()
-}
-```
+The React form sends JSON: `full_name, company, email, phone, inquiry_type, subject, message, consent
+("on"), website (honeypot), submission_id (UUID)`.
 
-`src/routes/contact.rs` (add imports, then the handler):
-```rust
-use axum::extract::rejection::JsonRejection;
-use axum::Json;
-use serde::Serialize;
-use std::collections::BTreeMap;
+| Status | Meaning |
+|---|---|
+| 200 | Stored, or already stored under the same `submission_id` |
+| 422 | `{"errors": {"field": "message"}}`, in form order |
+| 429 | More than 10 valid inquiries from one address in 10 minutes |
+| 400, 413, 415 | Malformed, too large (64 KB), or not JSON |
+| 500, 503 | Database error, or `DATABASE_URL` not set |
 
-#[derive(Serialize)]
-struct ErrorBody {
-    errors: BTreeMap<String, String>,
-}
+Honeypot submissions get a 200 but are not stored.
 
-#[derive(Serialize)]
-struct OkBody {
-    ok: bool,
-}
+Setup: create a PostgreSQL database, copy `.env.example` (repo root) to `.env`, set `DATABASE_URL`, and run
+`cargo run` from `backend/`. Migrations are applied at startup.
 
-pub async fn submit_json(
-    State(state): State<AppState>,
-    payload: Result<Json<ContactForm>, JsonRejection>,
-) -> Response {
-    let Json(raw) = match payload {
-        Ok(p) => p,
-        Err(rejection) => {
-            tracing::warn!(error = %rejection, "rejected malformed JSON submission");
-            return (rejection.status(), Json(ErrorBody { errors: BTreeMap::new() })).into_response();
-        }
-    };
-
-    // Honeypot: pretend success, store nothing.
-    if raw.is_honeypot_triggered() {
-        tracing::warn!("honeypot triggered; submission discarded");
-        return Json(OkBody { ok: true }).into_response();
-    }
-
-    let inquiry = match raw.validate() {
-        Ok(i) => i,
-        Err(boxed) => {
-            let (_, errors) = *boxed;
-            return (
-                StatusCode::UNPROCESSABLE_ENTITY,
-                Json(ErrorBody { errors: errors.to_map() }),
-            )
-                .into_response();
-        }
-    };
-
-    match state.repo.insert(&inquiry).await {
-        Ok(outcome) => {
-            if let InsertOutcome::Created(id) = outcome {
-                tracing::info!(%id, "inquiry stored");
-                state.notify.notify_one(); // wake the email worker
-            }
-            Json(OkBody { ok: true }).into_response()
-        }
-        Err(e) => {
-            tracing::error!(error = %e, "failed to store inquiry");
-            StatusCode::INTERNAL_SERVER_ERROR.into_response()
-        }
-    }
-}
-```
-
-`src/routes/mod.rs`, inside `contact_routes` (so it gets the same body limit and rate limit):
-```rust
-let contact_routes = Router::new()
-    .route("/api/contact", post(contact::submit))
-    .route("/api/inquiries", post(contact::submit_json))
-    .layer(DefaultBodyLimit::max(CONTACT_BODY_LIMIT))
-    .layer(middleware::from_fn_with_state(state.clone(), rate_limit::limit_requests));
-```
-The React form sends `full_name, company, email, phone, inquiry_type, subject, message, consent
-("on"), website (honeypot), submission_id`. Statuses it handles: 200, 422 `{errors:{field:msg}}`,
-429, anything else = generic failure.
-
-Add a test in `tests/contact_api.rs` posting JSON with `content-type: application/json` and
-asserting 200 + one stored row, 422 + `errors.email` for a bad email, and honeypot stores nothing.
+Tests: `cargo test` skips the tests that need PostgreSQL. To run them all, set `DATABASE_URL` to a server
+where the user may create databases, then run `cargo test -- --include-ignored`. CI does this.
 
 ## 2. Serve the exported site (`out/`) from Rust
 

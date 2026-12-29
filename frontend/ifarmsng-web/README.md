@@ -29,8 +29,8 @@ Content that was repeated markup (service cards, pillars, process steps, impact 
 ## What changed from your HTML (on purpose)
 - **Form fields renamed** to match the Rust API: `name` -> `full_name`, `inquiry` -> `inquiry_type`.
 - **Added a Subject field and a required privacy-consent checkbox** (the Rust API requires both).
-- **Inquiry options carry slugs** (`commodity`, `investment`, ...). "Agro-Processing" maps to `other`
-  because the backend has no such category; add one in the Rust enum + migration if you want it.
+- **Inquiry options carry slugs** (`commodity`, `investment`, ...). To add one, update `content.ts` and
+  `INQUIRY_TYPES` in `backend/src/inquiry.rs`.
 - Form posts **JSON to `/api/inquiries`** and shows server validation errors per field.
 - Footer: "Social links coming soon" replaced by Privacy Policy and Terms links (new draft pages).
 - CSS additions at the bottom of `globals.css`: visible keyboard focus, form error styles,
