@@ -12,10 +12,10 @@ export default function Services() {
           <p>From the first seed to the final destination, we work across connected activities that move agriculture forward.</p>
         </div>
         <div className="service-grid">
-          {services.map((s, i) => (
+          {services.map((s) => (
             <article className="service-card" key={s.title}>
               <div className="service-icon" aria-hidden="true">{s.icon}</div>
-              <span className="card-index">{String(i + 1).padStart(2, "0")} / {s.tag}</span>
+              <span className="card-tag">{s.tag}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               <Link href="/#contact" aria-label={`Enquire about ${s.label}`}>↗</Link>

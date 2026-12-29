@@ -89,7 +89,7 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .pillar { position: relative; padding: 32px 34px 5px 0; border-right: 1px solid var(--line); }
 .pillar + .pillar { padding-left: 34px; }
 .pillar:last-child { border: 0; }
-.pillar-number, .card-index { color: #8a958e; font-size: 8px; font-weight: 700; letter-spacing: 1.4px; }
+.pillar-number, .card-tag { color: #8a958e; font-size: 8px; font-weight: 700; letter-spacing: 1.4px; }
 .line-icon { margin: 27px 0 13px; color: var(--green); font-size: 32px; }
 .pillar h3, .service-card h3, .impact-grid h3 { margin: 0 0 10px; color: var(--forest); font: 700 16px/1.4 var(--heading); }
 .pillar p, .service-card p, .impact-grid p { max-width: 300px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
