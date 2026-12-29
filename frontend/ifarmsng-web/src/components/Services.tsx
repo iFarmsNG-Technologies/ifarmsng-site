@@ -6,7 +6,7 @@ export default function Services() {
   return (
     <section className="services section-pad" id="services">
       <div className="container">
-        <SectionTop eyebrow="WHAT WE DO" kicker="02 — OUR CAPABILITIES" />
+        <SectionTop eyebrow="WHAT WE DO" kicker="OUR CAPABILITIES" />
         <div className="section-heading-row">
           <h2>Building value across<br />the <em>agricultural value chain.</em></h2>
           <p>From the first seed to the final destination, we work across connected activities that move agriculture forward.</p>

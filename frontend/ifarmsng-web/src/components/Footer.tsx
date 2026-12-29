@@ -10,7 +10,6 @@ export default function Footer() {
           <div className="footer-brand">
             <Brand footer />
             <p>Connecting farms, markets, and opportunities through agriculture, innovation, and technology.</p>
-            <strong>Everyone Eats.</strong>
           </div>
           <div className="footer-column">
             <h3>Explore</h3>
@@ -30,7 +29,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} iFARMSNG Agro Business Technology Ltd. All Rights Reserved.</span>
-          <span>GRASSROOTS TO GLOBAL <i>✳</i></span>
+          <span>EVERYONE EATS. <i>✳</i></span>
         </div>
       </div>
     </footer>

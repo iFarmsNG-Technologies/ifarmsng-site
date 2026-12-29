@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section className="contact section-pad" id="contact">
       <div className="container">
-        <SectionTop eyebrow="GET IN TOUCH" kicker="06 — START A CONVERSATION" />
+        <SectionTop eyebrow="GET IN TOUCH" kicker="START A CONVERSATION" />
         <div className="contact-grid">
           <div className="contact-copy">
             <h2>Let&apos;s talk<br /><em>agriculture.</em></h2>
