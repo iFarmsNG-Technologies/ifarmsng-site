@@ -6,19 +6,27 @@ export const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
+/** One rice field through the year, told as the visitor scrolls the 3D scene. */
+export const season = [
+  { tag: "PLANTING", title: "It starts in shallow water", text: "Young rice stands in rows, with water between them. The water keeps the roots fed and holds back weeds while the plants are small." },
+  { tag: "GROWING", title: "Then the rows close over", text: "Each seedling sends up new shoots until the leaves meet and shade the ground. This is when the field needs the closest watching." },
+  { tag: "HARVEST", title: "Gold means it is ready", text: "The grain fills, the heads bend and the water is drained away. Then the rice is cut, threshed, dried and bagged." },
+];
+
 export const pillars = [
   { icon: "⌁", title: "Agricultural production", text: "Building productive farming operations rooted in practical knowledge and responsible resource use." },
   { icon: "⌘", title: "Technology-enabled operations", text: "Applying useful technology and coordinated systems to make agricultural activity more efficient." },
   { icon: "✳", title: "Sustainable value creation", text: "Connecting production, processing, and markets to create enduring value across the chain." },
 ];
 
+/** `inquiry` is the inquiry type chosen in the contact form when the card is clicked. */
 export const services = [
-  { icon: "↟", tag: "PRODUCTION", title: "Agricultural Production", text: "Crop cultivation, livestock, poultry, and aquaculture operations.", label: "agricultural production" },
-  { icon: "◈", tag: "VALUE ADDITION", title: "Agro-Processing", text: "Processing agricultural produce into higher-value products.", label: "agro-processing" },
-  { icon: "⇄", tag: "TRADE", title: "Commodity Trading & Logistics", text: "Commodity sourcing, aggregation, distribution, and market access.", label: "commodity trading and logistics" },
-  { icon: "⌖", tag: "EXPERTISE", title: "Farm Management & Advisory", text: "Farm operations support, agronomic advisory, and capacity building.", label: "farm management and advisory" },
-  { icon: "₦", tag: "SUPPORT", title: "Agribusiness Finance & Farmer Support", text: "Supporting agricultural stakeholders through structured agribusiness support models.", label: "agribusiness finance and farmer support" },
-  { icon: "⌬", tag: "INNOVATION", title: "Research & Development", text: "Innovation, agricultural research, and development of improved farming systems.", label: "research and development" },
+  { icon: "↟", tag: "PRODUCTION", title: "Agricultural Production", text: "Crop cultivation, livestock, poultry, and aquaculture operations.", label: "agricultural production", inquiry: "general" },
+  { icon: "◈", tag: "VALUE ADDITION", title: "Agro-Processing", text: "Processing agricultural produce into higher-value products.", label: "agro-processing", inquiry: "agro_processing" },
+  { icon: "⇄", tag: "TRADE", title: "Commodity Trading & Logistics", text: "Commodity sourcing, aggregation, distribution, and market access.", label: "commodity trading and logistics", inquiry: "commodity" },
+  { icon: "⌖", tag: "EXPERTISE", title: "Farm Management & Advisory", text: "Farm operations support, agronomic advisory, and capacity building.", label: "farm management and advisory", inquiry: "farming_services" },
+  { icon: "₦", tag: "SUPPORT", title: "Agribusiness Finance & Farmer Support", text: "Supporting agricultural stakeholders through structured agribusiness support models.", label: "agribusiness finance and farmer support", inquiry: "farmer_support" },
+  { icon: "⌬", tag: "INNOVATION", title: "Research & Development", text: "Innovation, agricultural research, and development of improved farming systems.", label: "research and development", inquiry: "general" },
 ];
 
 export const process = [

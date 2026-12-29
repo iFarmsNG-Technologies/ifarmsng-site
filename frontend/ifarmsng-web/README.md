@@ -38,13 +38,21 @@ Content that was repeated markup (service cards, pillars, process steps, impact 
 - Desktop nav is forced open (a closed `<details>` hides its content in current browsers).
 - Footer year is computed at build time.
 
+## The 3D scenes
+Both are drawn with Three.js, which is downloaded only when needed. Visitors on data saver or 2G, and devices
+that cannot run a scene smoothly, get the page without it. `sceneRunner.ts` and `useScene.ts` handle this.
+
+- **Rice field** (top of the page): text in `Hero.tsx`, drawing in `riceFieldScene.ts`. The still picture
+  `public/images/rice-field.jpg` shows while it loads or where 3D is not available.
+- **Grains** ("Who we are" to the footer): `GrainDrift.tsx` and `grainDriftScene.ts`. The grains take a new
+  arrangement for each section, in order, so adding a section there needs an arrangement too.
+
 ## Before launch
-- The hero and "Why" photos are hot-linked from Unsplash. Download licensed copies into `public/images/`
-  and update the two URLs (`globals.css` `.hero-image`, `components/Why.tsx`); this is faster and
-  lets you keep a strict `img-src 'self'`.
+- The "Why" photo is hot-linked from Unsplash. Download a licensed copy into `public/images/` and update
+  the URL in `components/Why.tsx`; this is faster and lets you keep a strict `img-src 'self'`.
+- Check the rice-season wording in `content.ts` (`season`) against how your farm actually works.
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://yourdomain.com`) at build time for correct social metadata.
   Add an `og:image` once you have a share image.
-- Privacy and Terms are drafts: have them reviewed by a lawyer.
 - Fonts load from Google Fonts. To self-host them, use `next/font/google` (downloads at build time).
 
 See `RUST-INTEGRATION.md` for the backend changes.

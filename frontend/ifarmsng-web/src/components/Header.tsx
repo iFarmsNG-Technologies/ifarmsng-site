@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import SectionLink from "./SectionLink";
 import { useEffect, useRef, useState } from "react";
 import Brand from "./Brand";
 import { navLinks } from "@/data/content";
@@ -49,11 +49,11 @@ export default function Header() {
           </summary>
           <div className="nav-links" id="nav-links">
             {navLinks.map((l) => (
-              <Link key={l.href} href={l.href} onClick={close}>{l.label}</Link>
+              <SectionLink key={l.href} href={l.href} onClick={close}>{l.label}</SectionLink>
             ))}
-            <Link className="button button-small button-dark nav-cta" href="/#contact" onClick={close}>
+            <SectionLink className="button button-small button-dark nav-cta" href="/#contact" onClick={close}>
               Partner With Us <span>↗</span>
-            </Link>
+            </SectionLink>
           </div>
         </details>
       </nav>

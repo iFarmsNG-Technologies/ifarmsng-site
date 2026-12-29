@@ -1,7 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { inquiryOptions, services } from "@/data/content";
 import ContactForm, { SUCCESS_MESSAGE } from "../ContactForm";
+import { INQUIRY_EVENT } from "../InquiryLink";
 
 const json = (status: number, body: unknown = {}) =>
   Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));
@@ -95,6 +97,26 @@ describe("ContactForm", () => {
     resolve(new Response("{}", { status: 200 }));
     expect(await screen.findByText(SUCCESS_MESSAGE)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("chooses the inquiry type of a clicked service card, also after a sent inquiry", async () => {
+    const choose = (type: string) =>
+      act(() => void window.dispatchEvent(new CustomEvent(INQUIRY_EVENT, { detail: type })));
+    fetchMock.mockReturnValueOnce(json(200));
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    choose("agro_processing");
+    expect(screen.getByLabelText(/inquiry type/i)).toHaveValue("agro_processing");
+
+    await fillAndSubmit(user);
+    expect(await screen.findByText(SUCCESS_MESSAGE)).toBeInTheDocument();
+    choose("farmer_support");
+    expect(screen.getByLabelText(/inquiry type/i)).toHaveValue("farmer_support");
+  });
+
+  it("has a form option for every service card", () => {
+    const values = inquiryOptions.map((option) => option.value);
+    for (const service of services) expect(values).toContain(service.inquiry);
   });
 
   it("keeps the honeypot hidden from assistive tech", () => {

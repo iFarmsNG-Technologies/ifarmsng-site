@@ -12,10 +12,10 @@ export default function Why() {
             alt="Green agricultural fields stretching across a rural landscape"
             loading="lazy"
           />
-          <div className="photo-caption"><span>GROWING WITH PURPOSE</span><span>iFARMSNG / 01</span></div>
+          <div className="photo-caption"><span>GROWING WITH PURPOSE</span><span>iFARMSNG</span></div>
         </div>
         <div className="why-copy">
-          <SectionTop eyebrow="WHY IFARMSNG" kicker="04 — OUR DIFFERENCE" />
+          <SectionTop eyebrow="WHY IFARMSNG" kicker="OUR DIFFERENCE" />
           <h2>Creating solutions to <em>real agricultural challenges.</em></h2>
           <p className="why-lead">Agriculture works best when every part of the system works together.</p>
           <p>
