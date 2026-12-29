@@ -1,0 +1,9 @@
+# Only what the Dockerfile needs. Keeps secrets and build output out of the image.
+*
+!backend
+!frontend
+**/target
+**/node_modules
+**/.next
+**/out
+**/.env*

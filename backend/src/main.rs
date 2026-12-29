@@ -2,12 +2,12 @@ mod inquiry;
 mod notify;
 mod rate_limit;
 mod routes;
+mod site;
 
-use std::{env, error::Error, net::SocketAddr, sync::Arc, time::Duration};
+use std::{env, error::Error, net::SocketAddr, path::Path, sync::Arc, time::Duration};
 
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use tokio::sync::Notify;
-use tower_http::services::{ServeDir, ServeFile};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -35,23 +35,41 @@ async fn main() -> Result<(), Box<dyn Error>> {
     }
     let trust_proxy = env::var("TRUST_PROXY").is_ok_and(|value| value == "true");
 
-    let dist = "../frontend/ifarmsng-web/out"; // adjust if the folder lives elsewhere, e.g. "frontend/out"
+    let dir = env::var("FRONTEND_DIR").unwrap_or("../frontend/ifarmsng-web/out".into());
+    if !Path::new(&dir).join("index.html").exists() {
+        tracing::warn!("no website found in {dir}: build it, or set FRONTEND_DIR");
+    }
+    let api = routes::api(routes::AppState::new(pool, trust_proxy, new_inquiry));
+    let app = site::with_site(api, &dir);
 
-    let spa = ServeDir::new(dist)
-        .append_index_html_on_directories(true)
-        .fallback(ServeFile::new(format!("{dist}/404.html")));
-
-    let app =
-        routes::api(routes::AppState::new(pool, trust_proxy, new_inquiry)).fallback_service(spa);
-
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
-    tracing::info!("Server running on http://0.0.0.0:3000");
+    let port: u16 = match env::var("PORT") {
+        Ok(value) => value.parse().map_err(|_| "PORT must be a number")?,
+        Err(_) => 3000,
+    };
+    let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
+    tracing::info!("Server running on http://localhost:{port}");
     axum::serve(
         listener,
         app.into_make_service_with_connect_info::<SocketAddr>(),
     )
+    .with_graceful_shutdown(shutdown_requested())
     .await?;
     Ok(())
+}
+
+/// Waits for Ctrl+C, or for the signal a hosting service sends before a restart.
+async fn shutdown_requested() {
+    #[cfg(unix)]
+    {
+        use tokio::signal::unix::{SignalKind, signal};
+        let mut terminate = signal(SignalKind::terminate()).expect("signals are available");
+        tokio::select! {
+            _ = tokio::signal::ctrl_c() => {}
+            _ = terminate.recv() => {}
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = tokio::signal::ctrl_c().await;
 }
 
 /// Connects and applies pending migrations. Without `DATABASE_URL` the site

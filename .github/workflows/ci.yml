@@ -68,6 +68,35 @@ jobs:
       - name: Build release
         run: cargo build --manifest-path backend/Cargo.toml --release
 
+  hosting:
+    name: Docker Hosting CI
+    runs-on: ubuntu-latest
+    env:
+      DOMAIN: localhost
+      POSTGRES_PASSWORD: ci
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build and start everything
+        run: docker compose up --build --detach
+
+      - name: Check the running site
+        run: |
+          status() { curl -sk -o /dev/null -w '%{http_code}' "$@"; }
+          for i in $(seq 30); do [ "$(status https://localhost/api/health)" = 200 ] && break; sleep 2; done
+          [ "$(status https://localhost/)" = 200 ]
+          [ "$(status https://localhost/missing)" = 404 ]
+          [ "$(status https://localhost/api/inquiries -H 'content-type: application/json' --data '{
+            "submission_id": "8c5a0f0e-6f0b-4a3e-9a55-0d8f6f1f2a11", "full_name": "CI", "email": "ci@example.com",
+            "inquiry_type": "general", "subject": "CI", "message": "CI", "consent": "on"}')" = 200 ]
+          [ "$(docker compose exec -T db psql -U ifarmsng -tAc 'SELECT count(*) FROM inquiries')" = 1 ]
+
+      - name: Show logs
+        if: always()
+        run: docker compose logs
+
   frontend:
     name: Next.js Frontend CI
     runs-on: ubuntu-latest
@@ -89,6 +118,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check types
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
 
       - name: Build frontend
         run: npm run build

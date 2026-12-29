@@ -1,0 +1,50 @@
+# Runs the whole site on one server. See DEPLOY.md.
+services:
+  # Receives all visitors and takes care of the https certificate.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [app]
+
+  app:
+    build:
+      context: .
+      args:
+        SITE_URL: https://${DOMAIN}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://ifarmsng:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/ifarmsng
+      TRUST_PROXY: "true" # only Caddy can reach the app
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      NOTIFY_TO: ${NOTIFY_TO:-}
+      NOTIFY_FROM: ${NOTIFY_FROM:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ifarmsng
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U ifarmsng -h localhost
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  caddy-data:
+  db-data:

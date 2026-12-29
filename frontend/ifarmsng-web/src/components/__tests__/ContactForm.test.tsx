@@ -47,6 +47,19 @@ describe("ContactForm", () => {
     expect(body.submission_id).toMatch(/^[0-9a-f-]{36}$/);
   });
 
+  it("also works on plain http, where crypto.randomUUID is missing", async () => {
+    vi.stubGlobal("crypto", { getRandomValues: crypto.getRandomValues.bind(crypto) });
+    fetchMock.mockReturnValueOnce(json(200));
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    await fillAndSubmit(user);
+    expect(await screen.findByText(SUCCESS_MESSAGE)).toBeInTheDocument();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).submission_id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
+    vi.unstubAllGlobals();
+  });
+
   it("shows server validation errors next to the fields and marks them invalid", async () => {
     fetchMock.mockReturnValueOnce(json(422, { errors: { email: "Please enter a valid email address." } }));
     const user = userEvent.setup();

@@ -13,6 +13,16 @@ const ENDPOINT = `${API_BASE}/api/inquiries`;
 export const SUCCESS_MESSAGE =
   "Thank you for contacting iFarmsNG. Your inquiry has been received. Our team will review your message and respond using the contact details you provided.";
 
+/** `crypto.randomUUID` exists only on https and localhost, not on e.g. http://192.168.1.5:3000. */
+function createId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
+  bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+}
+
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return <span id={`${id}-error`} className="field-error">{message}</span>;
@@ -50,7 +60,7 @@ export default function ContactForm() {
     const fd = new FormData(form);
     const text = (k: string) => String(fd.get(k) ?? "");
 
-    submissionId.current ??= crypto.randomUUID();
+    submissionId.current ??= createId();
     setStatus("sending");
     setBanner("");
     setErrors({});
