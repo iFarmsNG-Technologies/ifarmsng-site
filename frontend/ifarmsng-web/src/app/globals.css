@@ -75,6 +75,12 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .text-link:hover span { transform: translateX(5px); }
 .light-link { color: white; }
 .dark-link { color: var(--forest); }
+/* 3D grains: above the section backgrounds, below everything the visitor reads. */
+.drift { position: relative; isolation: isolate; }
+.drift-stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; pointer-events: none; }
+.drift-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s; }
+.drift-stage.ready canvas { opacity: 1; }
+.drift .container { position: relative; z-index: 2; }
 .section-pad { padding: 112px 0; }
 .section-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 45px; }
 .section-top .eyebrow { margin: 0; }

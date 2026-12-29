@@ -5,7 +5,7 @@ import { season } from "@/data/content";
 export default function Hero() {
   return (
     <section className="field">
-      <RiceField steps={season.length + 1} />
+      <RiceField />
       <div className="field-steps">
         <div className="field-step">
           <div className="container">

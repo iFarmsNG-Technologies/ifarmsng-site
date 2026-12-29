@@ -4,17 +4,12 @@
  * and 2 (growing) to 3 (harvest). Loaded on demand because Three.js is large.
  */
 import * as THREE from "three";
+import { isSmallScreen, runScene, type SceneCallbacks } from "./sceneRunner";
 
-type Options = {
+type Options = SceneCallbacks & {
   /** Current point in the season, from 0 to 3. */
   getSeason: () => number;
-  /** Called after the first frame is drawn. */
-  onReady: () => void;
-  /** Called if the device cannot show the scene smoothly; the scene has stopped. */
-  onGiveUp: () => void;
 };
-
-const MIN_PIXEL_RATIO = 0.8;
 
 // Shared by every shader.
 const COMMON = /* glsl */ `
@@ -171,15 +166,9 @@ function createGrainHead(grains: number) {
 }
 
 /** Starts drawing into `stage` and returns a function that stops and cleans up. */
-export function startRiceField(stage: HTMLElement, { getSeason, onReady, onGiveUp }: Options) {
-  // The colours are mixed by hand in the shaders, so Three.js must not convert them.
-  THREE.ColorManagement.enabled = false;
-  const small = Math.min(window.innerWidth, window.innerHeight) < 600;
-  const renderer = new THREE.WebGLRenderer({ antialias: !small, powerPreference: "high-performance" });
-  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-  let pixelRatio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
-  stage.append(renderer.domElement);
-
+export function startRiceField(stage: HTMLElement, { getSeason, ...callbacks }: Options) {
+  THREE.ColorManagement.enabled = false; // before any colour is created
+  const small = isSmallScreen();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(46, 1, 0.08, 400);
   const looks = createLooks();
@@ -290,122 +279,43 @@ export function startRiceField(stage: HTMLElement, { getSeason, onReady, onGiveU
     sky.position.copy(camera.position);
   }
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
   const FAR_AWAY = 99;
   const partGoal = vector(0, 0, FAR_AWAY);
-  let season = getSeason();
-  let needsDraw = true;
-  let visible = true;
-  let ready = false;
-  let slowFrames = 0;
-  let lastTime = 0;
-  let frameId = 0;
-
-  function resize() {
-    const { clientWidth: width, clientHeight: height } = stage;
-    if (!width || !height) return;
-    renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.fov = width < height ? 58 : 46;
-    camera.updateProjectionMatrix();
-    needsDraw = true;
-  }
-
-  // The rice parts around the pointer.
   const raycaster = new THREE.Raycaster();
   const mousePlane = new THREE.Plane(vector(0, 1, 0), -0.5);
   const hit = new THREE.Vector3();
-  function onPointerMove(event: PointerEvent) {
-    if (reducedMotion.matches || !visible) return;
-    mouse.targetX = (event.clientX / window.innerWidth) * 2 - 1;
-    mouse.targetY = (event.clientY / window.innerHeight) * 2 - 1;
-    raycaster.setFromCamera(new THREE.Vector2(mouse.targetX, -mouse.targetY), camera);
-    if (raycaster.ray.intersectPlane(mousePlane, hit) && hit.distanceTo(camera.position) < 16) partGoal.copy(hit);
-    else partGoal.set(0, 0, FAR_AWAY);
-  }
-  const onScroll = () => {
-    needsDraw = true;
-  };
+  let season = getSeason();
 
-  function frame(now: number) {
-    frameId = requestAnimationFrame(frame);
-    const elapsed = now - lastTime;
-    lastTime = now;
-    if (document.hidden || !visible) return;
-
-    if (reducedMotion.matches) {
-      if (!needsDraw) return;
-      season = getSeason();
-    } else {
-      const seconds = Math.min(0.05, elapsed / 1000);
-      const ease = 1 - Math.exp(-seconds * 5);
-      uniforms.uT.value += seconds;
-      season += (getSeason() - season) * ease;
-      mouse.x += (mouse.targetX - mouse.x) * ease * 0.5;
-      mouse.y += (mouse.targetY - mouse.y) * ease * 0.5;
-      const part = uniforms.uMouse.value;
-      if (part.z > 50 || partGoal.z > 50) part.copy(partGoal);
-      else part.lerp(partGoal, ease);
-
-      // Lower the resolution on a device that cannot keep up, then give up.
-      slowFrames = elapsed > 30 && elapsed < 400 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-      if (slowFrames > 40) {
-        slowFrames = 0;
-        if (pixelRatio <= MIN_PIXEL_RATIO) {
-          if (elapsed > 66) return giveUp();
-        } else {
-          pixelRatio = Math.max(MIN_PIXEL_RATIO, pixelRatio * 0.8);
-          resize();
-        }
+  return runScene(stage, {
+    ...callbacks,
+    scene,
+    camera,
+    onResize(width, height) {
+      camera.fov = width < height ? 58 : 46;
+    },
+    // The rice parts around the pointer.
+    onPointer(x, y) {
+      mouse.targetX = x;
+      mouse.targetY = -y;
+      raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
+      if (raycaster.ray.intersectPlane(mousePlane, hit) && hit.distanceTo(camera.position) < 16) partGoal.copy(hit);
+      else partGoal.set(0, 0, FAR_AWAY);
+    },
+    onFrame(seconds, still) {
+      if (still) {
+        season = getSeason();
+      } else {
+        const ease = 1 - Math.exp(-seconds * 5);
+        uniforms.uT.value += seconds;
+        season += (getSeason() - season) * ease;
+        mouse.x += (mouse.targetX - mouse.x) * ease * 0.5;
+        mouse.y += (mouse.targetY - mouse.y) * ease * 0.5;
+        const part = uniforms.uMouse.value;
+        if (part.z > 50 || partGoal.z > 50) part.copy(partGoal);
+        else part.lerp(partGoal, ease);
       }
-    }
-    needsDraw = false;
-    pose(season, mouse.x, mouse.y);
-    renderer.render(scene, camera);
-    if (!ready) {
-      ready = true;
-      onReady();
-    }
-  }
-
-  const resizeObserver = new ResizeObserver(resize);
-  const visibilityObserver = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    needsDraw = true;
+      pose(season, mouse.x, mouse.y);
+    },
   });
-
-  let stopped = false;
-  function stop() {
-    if (stopped) return;
-    stopped = true;
-    cancelAnimationFrame(frameId);
-    resizeObserver.disconnect();
-    visibilityObserver.disconnect();
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("pointermove", onPointerMove);
-    renderer.domElement.removeEventListener("webglcontextlost", giveUp);
-    scene.traverse((object) => {
-      if (object instanceof THREE.Mesh) {
-        object.geometry.dispose();
-        object.material.dispose();
-      }
-    });
-    renderer.dispose();
-    renderer.domElement.remove();
-  }
-  function giveUp() {
-    stop();
-    onGiveUp();
-  }
-
-  resize();
-  resizeObserver.observe(stage);
-  visibilityObserver.observe(stage);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
-  renderer.domElement.addEventListener("webglcontextlost", giveUp);
-  frameId = requestAnimationFrame(frame);
-  return stop;
 }

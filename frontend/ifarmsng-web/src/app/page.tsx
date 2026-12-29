@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import GrainDrift from "@/components/GrainDrift";
 import Intro from "@/components/Intro";
 import Services from "@/components/Services";
 import Approach from "@/components/Approach";
@@ -15,11 +16,13 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Intro />
-        <Services />
-        <Approach />
-        <Why />
-        <Impact />
+        <GrainDrift>
+          <Intro />
+          <Services />
+          <Approach />
+          <Why />
+          <Impact />
+        </GrainDrift>
         <Partnership />
         <Contact />
       </main>
