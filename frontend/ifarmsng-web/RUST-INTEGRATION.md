@@ -21,6 +21,10 @@ Honeypot submissions get a 200 but are not stored.
 Setup: create a PostgreSQL database, copy `.env.example` (repo root) to `.env`, set `DATABASE_URL`, and run
 `cargo run` from `backend/`. Migrations are applied at startup.
 
+Email: with the `SMTP_*` and `NOTIFY_*` settings from `.env.example`, each inquiry is emailed to the team
+(`backend/src/notify.rs`). Failed emails are retried after 1 minute, then at growing intervals up to about
+an hour, until they are sent. Inquiries stored while email was not set up are sent once it is.
+
 Tests: `cargo test` skips the tests that need PostgreSQL. To run them all, set `DATABASE_URL` to a server
 where the user may create databases, then run `cargo test -- --include-ignored`. CI does this.
 

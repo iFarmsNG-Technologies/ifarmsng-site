@@ -1,22 +1,38 @@
 mod inquiry;
+mod notify;
 mod rate_limit;
 mod routes;
 
-use std::{env, error::Error, net::SocketAddr, time::Duration};
+use std::{env, error::Error, net::SocketAddr, sync::Arc, time::Duration};
 
 use sqlx::{PgPool, postgres::PgPoolOptions};
+use tokio::sync::Notify;
 use tower_http::services::{ServeDir, ServeFile};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
     tracing_subscriber::fmt::init();
-    if let Err(error) = dotenvy::dotenv()
-        && !error.not_found()
-    {
-        return Err(error.into());
+    match dotenvy::dotenv() {
+        // The original error quotes the line, which may contain a password.
+        Err(dotenvy::Error::LineParse(..)) => {
+            return Err("a line in .env is not valid: put values that contain spaces, # or $ in single quotes".into());
+        }
+        Err(error) if !error.not_found() => return Err(error.into()),
+        _ => {}
     }
 
+    let mailer = notify::Mailer::from_settings(|name| env::var(name).ok())?;
     let pool = connect_database().await?;
+    let new_inquiry = Arc::new(Notify::new());
+    match (&pool, mailer) {
+        (Some(pool), Some(mailer)) => {
+            tokio::spawn(notify::run(pool.clone(), mailer, new_inquiry.clone()));
+        }
+        (Some(_), None) => {
+            tracing::warn!("SMTP_HOST is not set: inquiries are stored but not emailed")
+        }
+        (None, _) => {}
+    }
     let trust_proxy = env::var("TRUST_PROXY").is_ok_and(|value| value == "true");
 
     let dist = "../frontend/ifarmsng-web/out"; // adjust if the folder lives elsewhere, e.g. "frontend/out"
@@ -25,7 +41,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
         .append_index_html_on_directories(true)
         .fallback(ServeFile::new(format!("{dist}/404.html")));
 
-    let app = routes::api(routes::AppState::new(pool, trust_proxy)).fallback_service(spa);
+    let app =
+        routes::api(routes::AppState::new(pool, trust_proxy, new_inquiry)).fallback_service(spa);
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
     tracing::info!("Server running on http://0.0.0.0:3000");

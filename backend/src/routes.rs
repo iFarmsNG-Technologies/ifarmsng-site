@@ -13,6 +13,7 @@ use axum::{
 };
 use serde::Serialize;
 use sqlx::PgPool;
+use tokio::sync::Notify;
 
 use crate::{
     inquiry::{FieldErrors, Inquiry, InquiryForm},
@@ -32,14 +33,17 @@ pub struct AppState {
     pool: Option<PgPool>,
     trust_proxy: bool,
     limiter: Arc<RateLimiter>,
+    /// Signalled when an inquiry is stored, so that it is emailed right away.
+    new_inquiry: Arc<Notify>,
 }
 
 impl AppState {
-    pub fn new(pool: Option<PgPool>, trust_proxy: bool) -> Self {
+    pub fn new(pool: Option<PgPool>, trust_proxy: bool, new_inquiry: Arc<Notify>) -> Self {
         Self {
             pool,
             trust_proxy,
             limiter: Arc::new(RateLimiter::new(MAX_INQUIRIES, RATE_WINDOW)),
+            new_inquiry,
         }
     }
 }
@@ -107,7 +111,10 @@ async fn create_inquiry(
         return StatusCode::SERVICE_UNAVAILABLE.into_response();
     };
     match store(pool, &inquiry).await {
-        Ok(()) => accepted(),
+        Ok(()) => {
+            state.new_inquiry.notify_one();
+            accepted()
+        }
         Err(error) => {
             tracing::error!(%error, "failed to store an inquiry");
             StatusCode::INTERNAL_SERVER_ERROR.into_response()
@@ -162,7 +169,7 @@ mod tests {
     const ID: &str = "8c5a0f0e-6f0b-4a3e-9a55-0d8f6f1f2a11";
 
     fn app(pool: Option<PgPool>) -> Router {
-        api(AppState::new(pool, false))
+        api(AppState::new(pool, false, Arc::default()))
             .layer(MockConnectInfo(SocketAddr::from(([192, 0, 2, 1], 1234))))
     }
 
