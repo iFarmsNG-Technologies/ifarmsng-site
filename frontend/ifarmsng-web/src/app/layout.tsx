@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/manrope";
 import "./globals.css";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { companyName, siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -12,8 +13,9 @@ export const metadata: Metadata = {
     type: "website",
     title: "iFarmsNG | Growing Africa's Future",
     description: "Agriculture. Innovation. Opportunity. Everyone Eats.",
-    siteName: "iFarmsNG Agro Business Technology Ltd",
+    siteName: companyName,
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#123D2A" };
@@ -21,14 +23,6 @@ export const viewport: Viewport = { themeColor: "#123D2A" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}

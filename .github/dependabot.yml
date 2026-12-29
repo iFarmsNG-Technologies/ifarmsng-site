@@ -1,6 +1,24 @@
 version: 2
 updates:
   - package-ecosystem: cargo
+    directory: /backend
+    schedule:
+      interval: weekly
+    groups:
+      minor:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /frontend/ifarmsng-web
+    schedule:
+      interval: weekly
+    groups:
+      minor:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker-compose
     directory: /
     schedule:
       interval: weekly

@@ -8,7 +8,7 @@ export default function Why() {
         <div className="why-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
+            src="/images/farm-sunset.jpg"
             alt="Green agricultural fields stretching across a rural landscape"
             loading="lazy"
           />
