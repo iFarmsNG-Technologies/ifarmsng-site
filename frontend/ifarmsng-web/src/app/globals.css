@@ -148,6 +148,24 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .impact-icon { margin: 0 0 13px; color: var(--green); font-size: 27px; }
 .impact-grid h3 { font-size: 18px; }
 .impact-grid p { font-size: 15px; }
+/* Mouse-over effects for the items that are not links. */
+.pillar, .impact-grid article { position: relative; }
+.pillar::before, .impact-grid article::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+.line-icon, .impact-icon { width: fit-content; transform-origin: left bottom; transition: transform 0.3s, color 0.3s; }
+.pillar h3, .impact-grid h3, .process h3, .process p { transition: color 0.3s; }
+.process article > span { transition: background 0.3s, color 0.3s, transform 0.3s; }
+.check-list li { transition: transform 0.3s, color 0.3s; }
+.check-list li::before { flex-shrink: 0; transition: background 0.3s, color 0.3s; }
+@media (hover: hover) {
+  .pillar:hover::before, .impact-grid article:hover::before { transform: scaleX(1); }
+  .pillar:hover .line-icon, .impact-grid article:hover .impact-icon { color: var(--fresh); transform: translateY(-4px) scale(1.2); }
+  .pillar:hover h3, .impact-grid article:hover h3 { color: var(--green); }
+  .process article:hover > span { background: var(--gold); color: var(--forest); transform: scale(1.12); }
+  .process article:hover h3 { color: var(--gold); }
+  .process article:hover p { color: rgba(255, 255, 255, 0.85); }
+  .check-list li:hover { color: var(--green); transform: translateX(8px); }
+  .check-list li:hover::before { background: var(--green); color: white; }
+}
 .partnership { position: relative; overflow: hidden; background: var(--forest); color: white; padding: 105px 0 110px; }
 .partnership-pattern { position: absolute; width: 650px; height: 650px; right: -100px; top: -220px; border: 1px solid rgba(212, 168, 67, 0.2); border-radius: 50%; box-shadow: 0 0 0 45px rgba(212, 168, 67, 0.035), 0 0 0 90px rgba(212, 168, 67, 0.025), 0 0 0 135px rgba(212, 168, 67, 0.02); }
 .partnership-inner { position: relative; z-index: 1; }
