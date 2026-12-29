@@ -19,13 +19,14 @@ export const pillars = [
   { icon: "✳", title: "Sustainable value creation", text: "Connecting production, processing, and markets to create enduring value across the chain." },
 ];
 
+/** `inquiry` is the inquiry type chosen in the contact form when the card is clicked. */
 export const services = [
-  { icon: "↟", tag: "PRODUCTION", title: "Agricultural Production", text: "Crop cultivation, livestock, poultry, and aquaculture operations.", label: "agricultural production" },
-  { icon: "◈", tag: "VALUE ADDITION", title: "Agro-Processing", text: "Processing agricultural produce into higher-value products.", label: "agro-processing" },
-  { icon: "⇄", tag: "TRADE", title: "Commodity Trading & Logistics", text: "Commodity sourcing, aggregation, distribution, and market access.", label: "commodity trading and logistics" },
-  { icon: "⌖", tag: "EXPERTISE", title: "Farm Management & Advisory", text: "Farm operations support, agronomic advisory, and capacity building.", label: "farm management and advisory" },
-  { icon: "₦", tag: "SUPPORT", title: "Agribusiness Finance & Farmer Support", text: "Supporting agricultural stakeholders through structured agribusiness support models.", label: "agribusiness finance and farmer support" },
-  { icon: "⌬", tag: "INNOVATION", title: "Research & Development", text: "Innovation, agricultural research, and development of improved farming systems.", label: "research and development" },
+  { icon: "↟", tag: "PRODUCTION", title: "Agricultural Production", text: "Crop cultivation, livestock, poultry, and aquaculture operations.", label: "agricultural production", inquiry: "general" },
+  { icon: "◈", tag: "VALUE ADDITION", title: "Agro-Processing", text: "Processing agricultural produce into higher-value products.", label: "agro-processing", inquiry: "agro_processing" },
+  { icon: "⇄", tag: "TRADE", title: "Commodity Trading & Logistics", text: "Commodity sourcing, aggregation, distribution, and market access.", label: "commodity trading and logistics", inquiry: "commodity" },
+  { icon: "⌖", tag: "EXPERTISE", title: "Farm Management & Advisory", text: "Farm operations support, agronomic advisory, and capacity building.", label: "farm management and advisory", inquiry: "farming_services" },
+  { icon: "₦", tag: "SUPPORT", title: "Agribusiness Finance & Farmer Support", text: "Supporting agricultural stakeholders through structured agribusiness support models.", label: "agribusiness finance and farmer support", inquiry: "farmer_support" },
+  { icon: "⌬", tag: "INNOVATION", title: "Research & Development", text: "Innovation, agricultural research, and development of improved farming systems.", label: "research and development", inquiry: "general" },
 ];
 
 export const process = [

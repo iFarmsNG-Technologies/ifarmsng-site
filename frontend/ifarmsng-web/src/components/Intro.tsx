@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SectionLink from "./SectionLink";
 import SectionTop from "./SectionTop";
 import { pillars } from "@/data/content";
 
@@ -19,7 +19,7 @@ export default function Intro() {
               technology company focused on transforming agricultural productivity and profitability
               through innovation, sustainable farming practices, strategic partnerships, and value addition.
             </p>
-            <Link className="text-link dark-link" href="/#approach">Discover our approach <span>→</span></Link>
+            <SectionLink className="text-link dark-link" href="/#approach">Discover our approach <span>→</span></SectionLink>
           </div>
         </div>
         <div className="pillar-grid">

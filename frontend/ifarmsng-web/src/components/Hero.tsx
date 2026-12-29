@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SectionLink from "./SectionLink";
 import RiceField from "./RiceField";
 import { season } from "@/data/content";
 
@@ -16,8 +16,8 @@ export default function Hero() {
               across the agricultural value chain — connecting farms, markets, and opportunities.
             </p>
             <div className="hero-actions">
-              <Link className="button button-gold" href="/#services">Explore Our Operations <span>↗</span></Link>
-              <Link className="text-link light-link" href="/#contact">Partner with iFarmsNG <span>→</span></Link>
+              <SectionLink className="button button-gold" href="/#services">Explore Our Operations <span>↗</span></SectionLink>
+              <SectionLink className="text-link light-link" href="/#contact">Partner with iFarmsNG <span>→</span></SectionLink>
             </div>
           </div>
         </div>

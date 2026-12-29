@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { inquiryOptions } from "@/data/content";
+import { INQUIRY_EVENT } from "./InquiryLink";
 
 type Errors = Record<string, string>;
 type Status = "idle" | "sending" | "done";
@@ -21,10 +22,21 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [banner, setBanner] = useState<string>("");
+  const [inquiryType, setInquiryType] = useState("");
   // One idempotency key per submission attempt; the server stores it once.
   const submissionId = useRef<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
+
+  // A service card was clicked: choose its type, and bring back the form if one was just sent.
+  useEffect(() => {
+    const onChoose = (e: Event) => {
+      setInquiryType((e as CustomEvent<string>).detail);
+      setStatus((current) => (current === "done" ? "idle" : current));
+    };
+    window.addEventListener(INQUIRY_EVENT, onChoose);
+    return () => window.removeEventListener(INQUIRY_EVENT, onChoose);
+  }, []);
 
   const invalid = (name: string) =>
     errors[name]
@@ -63,6 +75,7 @@ export default function ContactForm() {
 
       if (res.ok) {
         submissionId.current = null;
+        setInquiryType("");
         setStatus("done");
         requestAnimationFrame(() => doneRef.current?.focus());
         return;
@@ -138,7 +151,8 @@ export default function ContactForm() {
 
       <label>
         Inquiry type
-        <select name="inquiry_type" required defaultValue="" {...invalid("inquiry_type")}>
+        <select name="inquiry_type" required value={inquiryType}
+          onChange={(e) => setInquiryType(e.target.value)} {...invalid("inquiry_type")}>
           <option value="">Select an inquiry type</option>
           {inquiryOptions.map((o) => (
             <option key={o.label} value={o.value}>{o.label}</option>

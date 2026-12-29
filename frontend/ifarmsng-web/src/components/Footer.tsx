@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Brand from "./Brand";
+import SectionLink from "./SectionLink";
 import { footerExplore, footerServices } from "@/data/content";
 
 export default function Footer() {
@@ -13,16 +14,16 @@ export default function Footer() {
           </div>
           <div className="footer-column">
             <h3>Explore</h3>
-            {footerExplore.map((l) => <Link key={l.label} href={l.href}>{l.label}</Link>)}
+            {footerExplore.map((l) => <SectionLink key={l.label} href={l.href}>{l.label}</SectionLink>)}
           </div>
           <div className="footer-column">
             <h3>Our services</h3>
-            {footerServices.map((l) => <Link key={l.label} href={l.href}>{l.label}</Link>)}
+            {footerServices.map((l) => <SectionLink key={l.label} href={l.href}>{l.label}</SectionLink>)}
           </div>
           <div className="footer-column">
             <h3>Connect</h3>
-            <Link href="/#contact">Contact our team</Link>
-            <Link href="/#contact">Become a partner</Link>
+            <SectionLink href="/#contact">Contact our team</SectionLink>
+            <SectionLink href="/#contact">Become a partner</SectionLink>
             <Link href="/privacy/">Privacy policy</Link>
             <Link href="/terms/">Terms of use</Link>
           </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import InquiryLink from "./InquiryLink";
 import SectionTop from "./SectionTop";
 import { services } from "@/data/content";
 
@@ -18,7 +18,7 @@ export default function Services() {
               <span className="card-tag">{s.tag}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
-              <Link href="/#contact" aria-label={`Enquire about ${s.label}`}>↗</Link>
+              <InquiryLink type={s.inquiry} label={`Enquire about ${s.label}`} />
             </article>
           ))}
         </div>

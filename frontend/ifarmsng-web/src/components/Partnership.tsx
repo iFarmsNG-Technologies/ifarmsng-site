@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SectionLink from "./SectionLink";
 
 export default function Partnership() {
   return (
@@ -12,8 +12,8 @@ export default function Partnership() {
           organizations, government agencies, and commodity buyers seeking sustainable agricultural opportunities.
         </p>
         <div className="hero-actions">
-          <Link className="button button-gold" href="/#contact">Become a Partner <span>↗</span></Link>
-          <Link className="text-link light-link" href="/#contact">Contact our team <span>→</span></Link>
+          <SectionLink className="button button-gold" href="/#contact">Become a Partner <span>↗</span></SectionLink>
+          <SectionLink className="text-link light-link" href="/#contact">Contact our team <span>→</span></SectionLink>
         </div>
       </div>
       <div className="partnership-side">EVERYONE EATS.</div>

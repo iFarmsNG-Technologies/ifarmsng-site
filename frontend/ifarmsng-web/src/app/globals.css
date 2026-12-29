@@ -111,7 +111,9 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .service-icon { margin-bottom: 26px; color: var(--green); font-size: 29px; line-height: 1; }
 .service-card h3 { margin-top: 16px; font-size: 19px; }
 .service-card p { max-width: 340px; }
-.service-card > a { position: absolute; right: 28px; bottom: 26px; color: var(--green); font-size: 19px; }
+.service-card > a { position: absolute; inset: 0; }
+.service-card > a:focus-visible { outline-offset: -4px; }
+.service-card > a span { position: absolute; right: 28px; bottom: 26px; color: var(--green); font-size: 19px; }
 .approach { position: relative; overflow: hidden; background: var(--forest); color: white; }
 .approach::after { content: ""; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(212, 168, 67, 0.12); border-radius: 50%; right: -230px; top: 80px; box-shadow: 0 0 0 55px rgba(212, 168, 67, 0.025), 0 0 0 110px rgba(212, 168, 67, 0.02); }
 .light-kicker { color: rgba(255, 255, 255, 0.48); }
@@ -151,14 +153,14 @@ h1 em, h2 em { color: var(--gold); font-style: normal; }
 .pillar, .impact-grid article { position: relative; }
 .service-card::before, .pillar::before, .impact-grid article::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
 .service-icon, .line-icon, .impact-icon { width: fit-content; transform-origin: left bottom; transition: transform 0.3s, color 0.3s; }
-.service-card > a { transition: transform 0.3s; }
+.service-card > a span { transition: transform 0.3s; }
 .service-card h3, .pillar h3, .impact-grid h3, .process h3, .process p { transition: color 0.3s; }
 .process article > span { transition: background 0.3s, color 0.3s, transform 0.3s; }
 .check-list li { transition: transform 0.3s, color 0.3s; }
 .check-list li::before { flex-shrink: 0; transition: background 0.3s, color 0.3s; }
 @media (hover: hover) {
   .service-card:hover { z-index: 1; background: var(--cream); transform: translateY(-4px); }
-  .service-card:hover > a { transform: translate(5px, -5px) scale(1.25); }
+  .service-card:hover > a span { transform: translate(5px, -5px) scale(1.25); }
   .service-card:hover::before, .pillar:hover::before, .impact-grid article:hover::before { transform: scaleX(1); }
   .service-card:hover .service-icon, .pillar:hover .line-icon, .impact-grid article:hover .impact-icon { color: var(--fresh); transform: translateY(-4px) scale(1.2); }
   .service-card:hover h3, .pillar:hover h3, .impact-grid article:hover h3 { color: var(--green); }
