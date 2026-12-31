@@ -1,6 +1,6 @@
 # Builds the website and the server into one small image.
 
-FROM node:22-slim AS web
+FROM node:26-slim AS web
 WORKDIR /web
 COPY frontend/ifarmsng-web/package.json frontend/ifarmsng-web/package-lock.json ./
 RUN npm ci
