@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy Policy | iFarmsNG" };
+export const metadata: Metadata = {
+  title: "Privacy Policy | iFarmsNG",
+  alternates: { canonical: "/privacy/" },
+};
 
 export default function Privacy() {
   return (

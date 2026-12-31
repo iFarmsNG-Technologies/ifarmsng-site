@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Terms of Use | iFarmsNG" };
+export const metadata: Metadata = {
+  title: "Terms of Use | iFarmsNG",
+  alternates: { canonical: "/terms/" },
+};
 
 export default function Terms() {
   return (

@@ -9,8 +9,8 @@
   --ink: #202824;
   --muted: #66716a;
   --line: rgba(18, 61, 42, 0.15);
-  --heading: "Manrope", sans-serif;
-  --body: "DM Sans", sans-serif;
+  --heading: "Manrope Variable", sans-serif;
+  --body: "DM Sans Variable", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }

@@ -48,11 +48,9 @@ that cannot run a scene smoothly, get the page without it. `sceneRunner.ts` and 
   arrangement for each section, in order, so adding a section there needs an arrangement too.
 
 ## Before launch
-- The "Why" photo is hot-linked from Unsplash. Download a licensed copy into `public/images/` and update
-  the URL in `components/Why.tsx`; this is faster and lets you keep a strict `img-src 'self'`.
+- Replace the stock photo `public/images/farm-sunset.jpg` ("Why iFarmsNG", from Unsplash) with one of your own farm.
 - Check the rice-season wording in `content.ts` (`season`) against how your farm actually works.
-- Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://yourdomain.com`) at build time for correct social metadata.
-  Add an `og:image` once you have a share image.
-- Fonts load from Google Fonts. To self-host them, use `next/font/google` (downloads at build time).
+- Set `NEXT_PUBLIC_SITE_URL` when building for hosting (the Docker setup does). Link previews, `sitemap.xml` and
+  `robots.txt` use it. The preview picture is `src/app/opengraph-image.jpg`.
 
 See `RUST-INTEGRATION.md` for the backend changes.

@@ -15,9 +15,8 @@ use tower_http::{
 /// Next.js puts inline scripts in every page, hence 'unsafe-inline'.
 const CONTENT_SECURITY_POLICY: &str = "default-src 'self'; \
      script-src 'self' 'unsafe-inline'; \
-     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
-     font-src 'self' https://fonts.gstatic.com; \
-     img-src 'self' data: https://images.unsplash.com; \
+     style-src 'self' 'unsafe-inline'; \
+     img-src 'self' data:; \
      object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
 /// Adds the website in `dir` to the API routes.

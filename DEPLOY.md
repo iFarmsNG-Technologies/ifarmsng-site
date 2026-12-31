@@ -34,6 +34,13 @@ renews the https certificate by itself.
    ```
 7. Open `https://` followed by your domain, send a test inquiry, and check that the email arrives.
 
+## Protect the server
+Do this right after the first start:
+- **Log in with an SSH key instead of a password.** Most hosts let you add one when you order the server. Password
+  logins are attacked constantly.
+- **Install security updates automatically:** `apt install unattended-upgrades`
+- **Turn on two-step login** for your accounts at the host, the domain seller, the email provider and GitHub.
+
 ## Updating to the latest version
 ```bash
 git pull
